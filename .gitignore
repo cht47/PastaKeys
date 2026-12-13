@@ -1,0 +1,6 @@
+# Gebaute Pakete und Programme
+dist/
+/pastakeys
+*.exe
+# wird von build-win aus den Symbolen erzeugt
+*.syso

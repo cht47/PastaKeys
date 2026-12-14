@@ -210,6 +210,7 @@ const (
 	monitorNearest   = 2 // MONITOR_DEFAULTTONEAREST
 	dtCalcRect       = 0x400
 	dtWordBreak      = 0x10
+	dtSingleLine     = 0x20
 	dtNoPrefix       = 0x800
 	diNormal         = 0x3
 	fwNormal         = 400

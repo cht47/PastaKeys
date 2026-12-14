@@ -189,6 +189,17 @@ func (f *form) textHeight(text string, font, w int) int {
 	return int(r.Bottom-r.Top)*96/int(f.dpi) + 2
 }
 
+// textWidth misst, wie breit text in einer Zeile wird (96 dpi).
+func (f *form) textWidth(text string, font int) int {
+	dc, _, _ := procGetDC.Call(f.hwnd)
+	defer procReleaseDC.Call(f.hwnd, dc)
+	old, _, _ := procSelectObject.Call(dc, f.fonts[font])
+	defer procSelectObject.Call(dc, old)
+	var r rect
+	procDrawTextW.Call(dc, uintptr(unsafe.Pointer(w16(text))), ^uintptr(0), uintptr(unsafe.Pointer(&r)), dtCalcRect|dtSingleLine|dtNoPrefix)
+	return int(r.Right-r.Left)*96/int(f.dpi) + 2
+}
+
 // ctlColor färbt beschriftete Elemente: Hintergrund wie das Fenster, Text in fg.
 func ctlColor(hdc uintptr, fg uintptr) uintptr {
 	bg, _, _ := procGetSysColor.Call(colorWindow)

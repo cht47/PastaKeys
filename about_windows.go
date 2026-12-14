@@ -43,8 +43,10 @@ func createAbout() error {
 	line(appComment, fontNormal, f.textHeight(appComment, fontNormal, W-2*M))
 	y += 10
 	if appWebsite != "" {
-		f.add("SysLink", `<a href="`+appWebsite+`">`+appWebsite+`</a>`, wsTabStop, idAboutWeb, M+(W-2*M-260)/2, y, 260, 20, fontNormal)
-		y += 26
+		// Link so breit wie die Adresse, damit er mittig steht wie die Zeilen darüber
+		lw := min(W-2*M, f.textWidth(appWebsite, fontNormal)+6)
+		f.add("SysLink", `<a href="`+appWebsite+`">`+appWebsite+`</a>`, wsTabStop, idAboutWeb, M+(W-2*M-lw)/2, y, lw, 20, fontNormal)
+		y += 28
 	}
 	line(appCopyright, fontSmall, 18)
 	y += 10

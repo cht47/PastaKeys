@@ -38,12 +38,13 @@ import (
 // version setzt build-deb.sh beim Bauen (-ldflags "-X main.version=…").
 var version = "dev"
 
-// Angaben für „Über PastaKeys“. appWebsite leer = keine Website anzeigen.
+// Angaben für „Über PastaKeys“ (beide Systeme), auch für die Versionsangaben der
+// Windows-.exe (tools/winres) und das Homepage-Feld im .deb. appWebsite leer = keine Website.
 const (
 	appAuthor    = "Daniel Herbst"
 	appAssistant = "Claude Code (Anthropic)"
 	appCopyright = "© 2026 Daniel Herbst"
-	appWebsite   = ""
+	appWebsite   = "https://le-forge.de/software/pastakeys/"
 	appComment   = "Tippt die Zwischenablage als echte Tastatureingaben – für Fernkonsolen wie Proxmox noVNC oder vCenter, in die man nicht einfügen kann."
 	// Lizenz wie in der Datei LICENSE (MIT mit Commons Clause), kurz erklärt
 	appLicenseName = "MIT mit Commons Clause"

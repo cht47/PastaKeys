@@ -95,7 +95,8 @@ func uiInit(d *daemon) error {
 	defer C.free(unsafe.Pointer(cLabel))
 	C.ui_tray_init(cIcon, cLabel)
 
-	about := cStrings([]string{version, appAuthor, appAssistant, appCopyright, appWebsite, appComment, appLicense})
+	// Lizenzname sichtbar unter dem Copyright – der Lizenztext selbst steckt hinter dem Knopf „Lizenz“.
+	about := cStrings([]string{version, appAuthor, appAssistant, appCopyright + "\nLizenz: " + appLicenseName, appWebsite, appComment, appLicense})
 	defer freeCStrings(about)
 	C.ui_set_about(about[0], about[1], about[2], about[3], about[4], about[5], about[6])
 

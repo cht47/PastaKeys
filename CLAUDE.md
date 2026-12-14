@@ -29,8 +29,12 @@ Benutzer-README: [README.md](README.md).
 - **sudo** hat Claude nicht (Passwort nötig): sudo-Befehle dem Benutzer zum Ausführen
   geben.
 - Release-Version steht in `VERSION`; Autor/Copyright/Website in `main.go`
-  (`appAuthor`, `appCopyright`, `appWebsite` – Website noch leer). `tools/winres` liest
-  sie dort für die Versionsangaben der .exe aus.
+  (`appAuthor`, `appCopyright`, `appWebsite` = https://le-forge.de/software/pastakeys/).
+  `tools/winres` liest Autor und Copyright dort für die Versionsangaben der .exe aus,
+  `build-deb.sh` die Website fürs `Homepage`-Feld im .deb.
+- **Website:** Die Produktseite pflegt eine eigene Sitzung im Ordner
+  `D:\Entwicklung\Claude\SoftwareWebsite` – bei neuen Versionen oder Funktionen dort
+  Bescheid geben (Links, Plattformen, Lizenz, Screenshots).
 - **Lizenz:** MIT mit Commons Clause (wie die anderen Projekte des Autors, z.B.
   ChronoShift) – kein reines MIT. Kurztext für die Über-Dialoge: `appLicense`,
   `appLicenseName` in `main.go`. Im .deb steht der volle Text unter

@@ -136,6 +136,12 @@ Description: Zwischenablage als Tastatureingabe tippen
  oder Tray-Symbol.
 EOF
 
+# Website (appWebsite in main.go) als Homepage – das App Center zeigt sie als Link.
+HOMEPAGE="$(sed -n 's/^[[:space:]]*appWebsite[[:space:]]*=[[:space:]]*"\(.*\)"[[:space:]]*$/\1/p' main.go)"
+if [[ -n "$HOMEPAGE" ]]; then
+  sed -i "/^Maintainer:/a Homepage: $HOMEPAGE" "$P/DEBIAN/control"
+fi
+
 # Nur ASCII in den Paketdaten: das Ubuntu App Center zeigt Umlaute dort als "?".
 if LC_ALL=C grep -n '[^ -~]' "$P/DEBIAN/control"; then
   echo "DEBIAN/control enthält Zeichen außerhalb von ASCII (siehe oben)" >&2

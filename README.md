@@ -9,6 +9,11 @@
   Proxmox noVNC oder vCenter, in die man nicht einfügen kann.
 </p>
 
+<p align="center">
+  <a href="https://le-forge.de/software/pastakeys/">Website</a> ·
+  <a href="https://github.com/cht47/PastaKeys/releases/latest">Download</a>
+</p>
+
 ---
 
 Du hast ein langes Passwort in der Zwischenablage, aber die Web-Konsole einer VM

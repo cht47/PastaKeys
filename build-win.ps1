@@ -25,7 +25,7 @@ function Invoke-Go {
 if (-not $Version) { $Version = (Get-Content VERSION -Raw).Trim() }
 if ($Version -notmatch '^[0-9][A-Za-z0-9.+~-]*$') { throw "Ungültige Version: $Version" }
 if (-not (Get-Command go -ErrorAction SilentlyContinue)) { throw "Go fehlt: https://go.dev/dl/" }
-foreach ($f in 'LICENSE', 'README.md') { if (-not (Test-Path $f)) { throw "$f fehlt" } }
+foreach ($f in 'LICENSE', 'THIRD_PARTY_LICENSES.md', 'README.md') { if (-not (Test-Path $f)) { throw "$f fehlt" } }
 
 Write-Host "==> Tests"
 Invoke-Go vet ./...
@@ -50,8 +50,9 @@ finally {
     foreach ($k in $saved.Keys) { Set-Item "env:$k" -Value $saved[$k] -ErrorAction SilentlyContinue }
     foreach ($k in $saved.Keys) { if ($null -eq $saved[$k]) { Remove-Item "env:$k" -ErrorAction SilentlyContinue } }
 }
-# README und Lizenz nur für den Installer (die .exe allein braucht nichts daneben)
+# README und Lizenzen nur für den Installer (die .exe hat die Lizenztexte eingebaut)
 Copy-Item LICENSE "$app\LICENSE.txt"
+Copy-Item THIRD_PARTY_LICENSES.md "$app\THIRD_PARTY_LICENSES.md"
 Copy-Item README.md "$app\README.md"
 
 New-Item -ItemType Directory -Force dist | Out-Null
@@ -117,6 +118,7 @@ Name: "autostart"; Description: "Beim Anmelden automatisch starten"; Check: not 
 Source: "{#SourceDir}\pastakeys.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\THIRD_PARTY_LICENSES.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\PastaKeys"; Filename: "{app}\pastakeys.exe"; Parameters: "settings"; Comment: "Zwischenablage als Tastatureingabe tippen"

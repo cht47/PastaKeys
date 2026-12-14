@@ -96,15 +96,31 @@ EOF
 
 # Lizenz im maschinenlesbaren Debian-Format. MIT heißt dort "Expat"; mit der
 # Commons Clause ist es keine Standardlizenz mehr – daher ein eigener Name und der
-# vollständige Text aus LICENSE (Commons Clause + MIT).
+# vollständige Text aus LICENSE (Commons Clause + MIT). Das Programm enthält
+# außerdem die Go-Laufzeit/-Standardbibliothek; deren BSD-Lizenz verlangt den
+# Hinweis bei der Weitergabe. Den Text nehmen wir aus THIRD_PARTY_LICENSES.md
+# (Ubuntus golang-Paket hat keine LICENSE im Go-Ordner).
+GO_LICENSE="$(sed -n '/^## Go/,$p' THIRD_PARTY_LICENSES.md | sed -n '/^```$/,/^```$/p' | sed '1d;$d')"
+grep -q 'The Go Authors' <<<"$GO_LICENSE" || { echo "Go-Lizenztext in THIRD_PARTY_LICENSES.md nicht gefunden" >&2; exit 1; }
 {
   echo "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/"
   echo "Upstream-Name: PastaKeys"
+  echo "Source: https://github.com/cht47/PastaKeys"
+  echo "Comment: /usr/bin/pastakeys enthält die Go-Laufzeit und -Standardbibliothek"
+  echo " (einkompiliert, Copyright 2009 The Go Authors, BSD-3-clause)."
   echo
   echo "Files: *"
   echo "Copyright: 2026 Daniel Herbst"
   echo "License: Expat-with-Commons-Clause"
   sed -e 's/^$/./' -e 's/^/ /' LICENSE
+  echo
+  echo "Files: usr/bin/pastakeys"
+  echo "Copyright: 2026 Daniel Herbst"
+  echo "           2009 The Go Authors"
+  echo "License: Expat-with-Commons-Clause and BSD-3-clause"
+  echo
+  echo "License: BSD-3-clause"
+  sed -e 's/^$/./' -e 's/^/ /' <<<"$GO_LICENSE"
 } > "$P/usr/share/doc/pastakeys/copyright"
 
 echo /etc/xdg/autostart/pastakeys.desktop > "$P/DEBIAN/conffiles"

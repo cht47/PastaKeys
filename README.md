@@ -141,6 +141,7 @@ keine Kommandozeile, die Befehle gehen aber genauso.
 | `pastakeys trigger` | Tippen starten bzw. laufendes Tippen abbrechen |
 | `pastakeys abort` | laufendes Tippen abbrechen |
 | `pastakeys about` | „Über PastaKeys“ anzeigen |
+| `pastakeys licenses` | Lizenztexte ausgeben (PastaKeys und Go) |
 | `pastakeys quit` | beenden |
 | `pastakeys version` | Version anzeigen |
 
@@ -287,6 +288,10 @@ PastaKeys ist quelloffen unter der MIT-Lizenz mit Commons Clause (siehe
 - ✅ Kostenlos nutzen, ändern und weitergeben – privat und in Firmen
 - ❌ Die Software verkaufen oder kostenpflichtige Dienste darauf aufbauen (z.B.
   Hosting, Anpassung, Support) ist nicht erlaubt
+
+Das Programm enthält die Go-Laufzeit und -Standardbibliothek (BSD-3-Clause), siehe
+[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md). Alle Lizenztexte zeigt auch der
+Über-Dialog oder `pastakeys licenses`.
 
 ## Mitmachen
 

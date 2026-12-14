@@ -11,6 +11,7 @@ import (
 const (
 	idAboutClose = 201 + iota
 	idAboutWeb
+	idAboutLic
 )
 
 var aboutWin struct {
@@ -55,6 +56,14 @@ func createAbout() error {
 		line("Programmiert mit "+appAssistant, fontNormal, 20)
 	}
 	line("Lizenz: "+appLicenseName, fontNormal, 20)
+	// Vollständige Lizenztexte (PastaKeys und Go) – die Go-Lizenz verlangt den Hinweis
+	linkText := "Lizenztexte anzeigen (PastaKeys und Go)"
+	lw := min(W-2*M, f.textWidth(linkText, fontSmall)+6)
+	lic := f.add("SysLink", "<a>Lizenztexte anzeigen</a> (PastaKeys und Go)", wsTabStop, idAboutLic, M+(W-2*M-lw)/2, y+2, lw, 18, fontSmall)
+	if lic.hwnd == 0 { // ohne Common Controls 6 (Programm ohne Manifest gebaut)
+		f.add("BUTTON", "Lizenztexte", bsPushButton|wsTabStop, idAboutLic, M+(W-2*M-120)/2, y, 120, 26, fontNormal)
+	}
+	y += 26
 	y += 16
 	f.add("BUTTON", "Schließen", bsDefPushButton|wsTabStop, idAboutClose, W-M-100, y, 100, 28, fontNormal)
 	y += 28 + 16
@@ -107,10 +116,16 @@ func aboutProc(hwnd, m, wp, lp uintptr) uintptr {
 		case idAboutClose, idOK, idCancel:
 			f.hide()
 			return 0
+		case idAboutLic:
+			showLicenses()
+			return 0
 		}
 	case wmNotify:
 		if h := (*nmhdr)(ptr(lp)); h.IDFrom == idAboutWeb && (h.Code == nmClick || h.Code == nmReturn) {
 			go openWithDefaultApp(appWebsite)
+			return 0
+		} else if h.IDFrom == idAboutLic && (h.Code == nmClick || h.Code == nmReturn) {
+			showLicenses()
 			return 0
 		}
 	case wmCtlColorStatic:

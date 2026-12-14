@@ -39,6 +39,12 @@ Benutzer-README: [README.md](README.md).
   ChronoShift) – kein reines MIT. Kurztext für die Über-Dialoge: `appLicense`,
   `appLicenseName` in `main.go`. Im .deb steht der volle Text unter
   `License: Expat-with-Commons-Clause` (nicht `Expat`).
+- **Go-Lizenz (BSD-3-Clause):** Jede Go-Binary enthält Laufzeit und Standardbibliothek;
+  deren Hinweis muss bei der Weitergabe dabei sein. `LICENSE` und
+  `THIRD_PARTY_LICENSES.md` sind per `go:embed` im Programm (`licenses.go`): Linux
+  Knopf „Lizenz“ im Über-Dialog, Windows Link „Lizenztexte“ → `licenses_windows.go`,
+  beide `pastakeys licenses`. Im .deb steht die Go-Lizenz in der Copyright-Datei.
+  Kommt je eine fremde Bibliothek dazu: in `THIRD_PARTY_LICENSES.md` ergänzen.
 - **GitHub:** https://github.com/cht47/PastaKeys (öffentlich). Das Repo benutzt
   SHA-256 als Objektformat – ein lokaler Klon muss das auch (`git clone` übernimmt es
   von selbst; ein neues `git init` bräuchte `--object-format=sha256`).
@@ -91,12 +97,13 @@ Gemeinsam (alle Plattformen):
 
 | Datei | Inhalt |
 |---|---|
-| `main.go` | CLI (`settings`, `daemon`, `trigger`, `abort`, `about`, `quit`, `version`, `icon`), Daemon, Unix-Socket `pastakeys.sock`, Tipp-Ablauf `job()` |
+| `main.go` | CLI (`settings`, `daemon`, `trigger`, `abort`, `about`, `licenses`, `quit`, `version`, `icon`), Daemon, Unix-Socket `pastakeys.sock`, Tipp-Ablauf `job()` |
 | `platform.go` | **Plattform-Schnittstelle:** Liste der Funktionen, die jede Plattform liefern muss; `selfPath`, `fileExists` |
 | `layout.go` | Layouttabellen `buildLayout("de"/"us")`, `toStrokes`, Tastendruck-Ablauf `tap`/`typeStroke` über `emit`/`syn` |
 | `config.go` | `config.json` im Benutzer-Konfigordner, Hotkey-Prüfung `validate()` (plattformeigenes über `reservedHotkey`) |
 | `settings.go` | Layoutnamen, Hotkey-Hinweis, `saveSettings` (prüfen, im Hintergrund übernehmen, Meldung) |
 | `icons.go` | SVG-Symbole (App + drei Tray-Zustände) |
+| `licenses.go` | Lizenztexte (`LICENSE`, `THIRD_PARTY_LICENSES.md`) per `go:embed` |
 | `internal/svgraster/` | Kleiner SVG-Renderer (nur das, was `icons.go` braucht) – für Windows |
 | `tools/winres/` | Erzeugt `rsrc_windows_amd64.syso` (Symbol, Manifest, Versionsangaben) und `.ico` |
 
@@ -121,7 +128,7 @@ Windows:
 | `hotkey_windows.go` | `RegisterHotKey` (Hotkey + Strg+C während des Tippens), Tastennamen → VK, reservierte Kombinationen |
 | `clipboard_windows.go`, `autostart_windows.go` | Zwischenablage; Autostart über `HKCU\…\Run` (+ `StartupApproved`) |
 | `ui_windows.go` | Hauptthread, `uiDo`/`uiCall`, unsichtbares Hauptfenster, Infobereich, Menü, Benachrichtigungen |
-| `form_windows.go`, `settings_windows.go`, `about_windows.go` | Fenster mit fest platzierten Win32-Bedienelementen |
+| `form_windows.go`, `settings_windows.go`, `about_windows.go`, `licenses_windows.go` | Fenster mit fest platzierten Win32-Bedienelementen |
 | `build-win.ps1` | Tests, Ressourcen, Build, .exe nach `dist`, Installer (Inno-Setup-Skript steht inline) |
 
 - **Threads:** UI läuft im Hauptthread (`runtime.LockOSThread` in `init` von

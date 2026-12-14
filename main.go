@@ -17,6 +17,7 @@
 //	pastakeys abort      laufendes Tippen abbrechen (Strg+C während des Tippens)
 //	pastakeys quit       Programm beenden
 //	pastakeys about      „Über PastaKeys“ anzeigen
+//	pastakeys licenses   Lizenztexte ausgeben (PastaKeys und Go)
 package main
 
 import (
@@ -88,6 +89,7 @@ func usage() {
   pastakeys abort      laufendes Tippen abbrechen
   pastakeys quit       Programm beenden
   pastakeys about      „Über PastaKeys“ anzeigen
+  pastakeys licenses   Lizenztexte ausgeben (PastaKeys und Go)
   pastakeys version    Version anzeigen
 `)
 }
@@ -143,6 +145,9 @@ func main() {
 			fmt.Fprintln(os.Stderr, "PastaKeys läuft nicht")
 			os.Exit(1)
 		}
+	case "licenses", "--licenses":
+		prepareConsole()
+		fmt.Print(licenseTexts())
 	case "version", "--version":
 		prepareConsole()
 		fmt.Println(version)

@@ -172,6 +172,11 @@ const (
 
 	cbsDropDownList = 0x3
 
+	esMultiline   = 0x0004
+	esAutoVScroll = 0x0040
+	esReadOnly    = 0x0800
+	wsBorder      = 0x00800000
+
 	bmGetCheck = 0x00F0
 	bmSetCheck = 0x00F1
 

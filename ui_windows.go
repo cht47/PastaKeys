@@ -190,7 +190,7 @@ func uiRun() {
 			return
 		}
 		// Tab, Enter und Esc in den Fenstern wie in einem Dialog
-		if dialogMessage(settingsWin.hwnd, &m) || dialogMessage(aboutWin.hwnd, &m) {
+		if dialogMessage(settingsWin.hwnd, &m) || dialogMessage(aboutWin.hwnd, &m) || dialogMessage(licWin.hwnd, &m) {
 			continue
 		}
 		procTranslateMessage.Call(uintptr(unsafe.Pointer(&m)))
